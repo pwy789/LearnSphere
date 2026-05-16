@@ -1,0 +1,23 @@
+# 前端 Vue
+node_modules
+dist
+*.log
+.env.local
+.vscode/*
+!.vscode/settings.json
+
+# 后端 SpringCloud
+.idea/
+target/
+build/
+*.class
+application-dev.yml
+application-local.yml
+
+# 通用
+.DS_Store
+Thumbs.db
+logs/
+*.tmp
+*.bak
+.history

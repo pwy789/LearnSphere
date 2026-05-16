@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.CourseRepository">
+    <select id="getChapterSectionVideoIdInfo" parameterType="string" resultType="chapterSectionVideoId">
+        select cc.id chapterId,cc.title chapterTitle,cs.id sectionId,cs.title sectionTitle,cs.video_id,cs.video_name
+        from course_chapter as cc,course_section as cs where cc.course_id=#{id} and cc.id=cs.chapter_id order by cc.sort, cs.sort
+    </select>
+    <select id="removeVideoById" resultType="string">
+        select id from
+        (select * from course_section where  chapter_id in
+        (select id from course_chapter where course_id in
+          <foreach collection="courseIds" item="courseId" open="(" close=")" separator=",">
+              #{courseId}
+          </foreach>
+            )) as cs
+        where video_id=#{videoId} limit 1;
+    </select>
+    <select id="getOutlineByCourseId" parameterType="string" resultType="outlinesTitle">
+        select cc.id chapterId, cc.title chapterTitle,cs.title sectionTitle
+        from course_chapter as cc,course_section as cs where cc.course_id=#{id} and cc.id=cs.chapter_id order by cc.sort, cs.sort
+    </select>
+
+    <select id="getRecentlyRemarkCount" parameterType="string">
+        select DATE(comment_time) as date,COUNT(*) as count from course_remark where course_id=#{courseId} and   comment_time >= DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+        AND comment_time &lt; CURDATE() + INTERVAL 1 DAY
+        GROUP BY date ORDER BY date;
+    </select>
+    <!--获取热门课程-->
+    <select id="getSysHotCourseStatistics" resultType="course">
+        select name,join_number,remark_count from course order by join_number desc,remark_count desc limit 5;
+    </select>
+</mapper>

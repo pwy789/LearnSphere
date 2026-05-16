@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: Gateway
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  config:
+    import:
+      - nacos:redis-share.yaml
+      - nacos:api-release-list.yaml
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+    gateway:
+      routes:
+        - id: CourseService
+          uri: lb://CourseService
+          predicates:
+            - Path=/course/**
+          filters:
+            - RewritePath=/course/?(?<segment>.*), /$\{segment}
+        - id: UserService
+          uri: lb://UserService
+          predicates:
+            - Path=/user/**
+          filters:
+            - RewritePath=/user/?(?<segment>.*), /$\{segment}
+        - id: MediaService
+          uri: lb://MediaService
+          predicates:
+            - Path=/media/**
+          filters:
+            - RewritePath=/media/?(?<segment>.*), /$\{segment}
+        - id: SearchService
+          uri: lb://SearchService
+          predicates:
+            - Path=/search/**
+        - id: LearnService
+          uri: lb://LearnService
+          predicates:
+            - Path=/learn/**
+          filters:
+            - RewritePath=/learn/?(?<segment>.*), /$\{segment}
+        - id: OrderService
+          uri: lb://OrderService
+          predicates:
+            - Path=/order/**
+        - id: AIService
+          uri: lb://AIService
+          predicates:
+            - Path=/ai/**
+
+server:
+  port: 8080

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.OrderRepository">
+   <select id="getSysWeekIncomeStatistics" resultType="map">
+       SELECT
+           DATE_FORMAT(day_list.theDay, '%m-%d') AS theDay,
+           IFNULL(SUM(o.price), 0) AS totalAmount
+       FROM (
+                SELECT
+                    DATE_SUB(CURDATE(), INTERVAL (WEEKDAY(CURDATE()) - num) DAY) AS theDay
+                FROM
+                    (SELECT 0 num UNION SELECT 1 UNION SELECT 2 UNION SELECT 3
+                     UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) AS nums
+                ORDER BY num ASC
+            ) AS day_list
+                LEFT JOIN orders o
+                          ON DATE(o.create_time) = day_list.theDay
+           AND o.status = 1
+       GROUP BY theDay
+       ORDER BY theDay ASC;
+   </select>
+</mapper>

@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: AIService
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  config:
+    import:
+      - nacos:database-share.yaml
+      - nacos:natapp-share.yaml
+      - nacos:redis-share.yaml
+      - nacos:api-release-list.yaml
+  elasticsearch:
+    uris: http://localhost:9200
+    username: elastic
+    password: 123321
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3:8b
+        options:
+          temperature: 1.2
+      embedding: # 向量模型
+        model: bge-m3
+    dashscope: # 阿里百炼
+      api-key: sk-9933122ba6db4ff588779637d61f74bc
+      chat:
+        options:
+          model: qwen-plus #模型选择
+      embedding:
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+        enabled: false
+    memory:
+      redis:
+        host: 192.168.204.133
+        port: 6379
+        timeout: 5000
+    vectorstore:
+      elasticsearch:
+        index-name: es-embedding-index
+        dimensions: 1024
+        similarity: cosine #使用余弦相似度计算函数
+        initialize-schema: true
+server:
+  port: 10007
+
+db:
+  name: ls_ai
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: debug

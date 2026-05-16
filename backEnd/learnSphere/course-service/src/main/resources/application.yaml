@@ -1,0 +1,25 @@
+server:
+  port: 10001
+spring:
+  application:
+    name: CourseService
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  config:
+    import:
+      - nacos:database-share.yaml
+      - nacos:rabbitmq-share.yaml
+      - nacos:redis-share.yaml
+      - nacos:seata-share.yaml
+      - nacos:api-release-list.yaml
+      - nacos:xxl-job-share.yaml
+db:
+  name: ls_course
+#xxl 执行器名称和端口
+executor:
+  appname: learnSphere-course-executor
+  port: 30001

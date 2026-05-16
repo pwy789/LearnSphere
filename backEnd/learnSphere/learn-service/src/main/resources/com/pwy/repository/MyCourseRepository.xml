@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.MyCourseRepository">
+     <!--查询最近3天的课程参与人数-->
+     <select id="getJoinNumberRecently" parameterType="string">
+         select Date(storage_time) as date, count(*) as count
+         from my_course
+         where course_id = #{courseId}
+         and storage_time >= DATE_SUB(CURDATE(), INTERVAL 2 DAY)
+         AND storage_time &lt; CURDATE() + INTERVAL 1 DAY
+         GROUP BY date ORDER BY date;
+     </select>
+
+</mapper>

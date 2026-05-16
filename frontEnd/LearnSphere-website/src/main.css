@@ -1,0 +1,31 @@
+html,body,#app{
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+header{
+  margin: 0;
+  padding: 0;
+}
+div,h2,h1,h3,h4,h5,h6,p{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; 
+}
+ *::selection {
+  background-color: #00CC7E; /* 选中背景色，例如金色 */
+  color: #EFFFFF; /* 选中文字颜色 */
+}
+img{
+  display: block;
+}
+ul,li,dd{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  
+}
+a{
+  text-decoration: none;
+}

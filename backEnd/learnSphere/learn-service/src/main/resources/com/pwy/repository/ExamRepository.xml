@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.ExamRepository">
+    <resultMap id="getQuesBaseMap" type="GetQues">
+        <result column="sort_order" property="sortOrder"/>
+        <association property="queBase" javaType="QueBase">
+            <id column="id" property="id"/>
+            <result column="content" property="content"/>
+            <result column="question_type" property="questionType"/>
+            <result column="course_id" property="courseId"/>
+            <result column="question_url" property="questionUrl"/>
+            <result column="score" property="score"/>
+            <result column="answer" property="answer"/>
+            <result column="answer_url" property="answerUrl"/>
+            <result column="analysis" property="analysis"/>
+            <result column="create_time" property="createTime"/>
+            <result column="update_time" property="updateTime"/>
+        </association>
+    </resultMap>
+
+    <!--   获取题目的基本信息-->
+    <select id="getQueBase" parameterType="string" resultMap="getQuesBaseMap">
+        select qb.*, eq.sort_order
+        from que_base qb
+                 join exam_que eq on qb.id = eq.que_id and eq.exam_id = #{id}
+        order by eq.sort_order;
+    </select>
+    <!--    获取题目以及用户的回答-->
+    <select id="getQuesSpeak" resultType="quesSpeak">
+        select qb.id, qb.content, qb.question_type, qb.question_url, qb.score, eq.sort_order, ea.answer speak
+        from que_base qb
+                 join exam_que eq on qb.id = eq.que_id and eq.exam_id = #{examId}
+                 join exam_records er on eq.exam_id = er.exam_id and er.id = #{recordId}
+                 left join exam_answers ea on ea.que_id = qb.id and ea.record_id = er.id
+            and er.user_id = #{userId}
+        order by eq.sort_order;
+    </select>
+    <!--保存答题记录-->
+    <insert id="saveExam">
+        insert into exam_answers(id,exam_id,record_id,que_id,answer)
+        values 
+            <foreach collection="answers" item="item" separator=",">
+                (UUID(),#{examId},#{recordId},#{item.queId},#{item.answer})
+            </foreach>
+        ON DUPLICATE KEY UPDATE
+            answer=VALUES(answer)
+    </insert>
+    <!-- 阅卷-->
+    <select id="readOver"  resultType="readOver">
+        SELECT qb.*,ea.id speak_id, ea.answer speak,ea.score get_score,eq.sort_order sort_order FROM exam_que eq JOIN que_base qb on eq.que_id=qb.id and exam_id=#{examId} LEFT JOIN exam_answers ea on ea.que_id=qb.id and ea.record_id=#{recordId} ORDER BY eq.sort_order
+    </select>
+    <!--获取需要手动打分的题目-->
+    <select id="getHeadReadOverQues" parameterType="string">
+        select qb.*,ea.id speak_id
+        from exam_que eq
+                 join que_base qb on eq.que_id = qb.id and qb.question_type in ('fill', 'shortAnswer', 'wordProblem')
+                 join exam_answers ea on ea.que_id = qb.id and ea.record_id=#{recordId} and eq.exam_id = #{examId}
+    </select>
+    <!--查询考试列表-->
+    <select id="viewExam" parameterType="string" resultType="quesView">
+        select qb.*, eq.sort_order, ea.answer speak,ea.score get_score
+        from que_base qb
+                 join exam_que eq on qb.id = eq.que_id and eq.exam_id = #{examId}
+                 left join exam_records er on eq.exam_id = er.exam_id and er.id = #{recordId}
+                 left join exam_answers ea on ea.que_id = qb.id and ea.record_id = er.id
+            and er.user_id = #{userId}
+        order by eq.sort_order;
+    </select>
+  <!--查询考试及格数-->
+    <select id="getExamPassEcharts">
+        SELECT count(*) as total ,(SELECT count(*) FROM `exam_records` WHERE exam_id=#{examId} AND score> #{passScore}) as passCount,max(score) max_score,min(score) min_score FROM exam_records WHERE exam_id=#{examId}
+    </select>
+
+    <select id="getTodayExamStatistics">
+        select status as status,count(*) as examCount from  exam where create_time &gt;= #{startTime} and create_time &lt;= #{endTime} and status in (3,4,5) group by status;
+    </select>
+</mapper>

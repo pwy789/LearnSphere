@@ -1,0 +1,31 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  application:
+    name: MediaService
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  config:
+    import:
+      - nacos:database-share.yaml
+      - nacos:api-release-list.yaml
+
+server:
+  port: 10003
+
+minio:
+  accessKey: 3o917lDbfMu6aVLKGnFy
+  secretKey: Tn1kRJ3PFZk3X86GPRaTC8KiNBEv5ZHSSbSUSQ62
+  video_bucket: ls-video
+  image_bucket: ls-image
+  endpoint: http://192.168.204.133:9000
+  readPath: http://192.168.204.133:9000
+
+db:
+  name: ls_media

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.CategoryRepository">
+<!--    查询所有状态为启用的分类-->
+ <select id="getCategoryListEnable" resultType="categoryEnable">
+     select c.id as 'mainId',c.name as 'mainName',s.id as 'subId',s.name as 'subName' from category as c,sub_category as s where c.id=s.category_id and c.status=1 and s.status=1
+ </select>
+<!--   查询所有的分类 -->
+    <select id="getAllCategory" resultType="categoryEnable">
+        SELECT c.id as 'mainId',c.name as 'mainName',sc.id as 'subId',sc.name as 'subName' FROM category c,sub_category sc WHERE c.id=sc.category_id
+    </select>
+    <!--查询每个主分类下的课程数量-->
+    <select id="getSysCategoryStatistics" resultType="map">
+        select
+            main.name as name,
+            count(course.id) as courseCount
+        from category main
+                 left join sub_category sub on main.id = sub.category_id
+                 left join course on sub.id = course.sub_category_id
+        group by main.id, main.name
+    </select>
+</mapper>

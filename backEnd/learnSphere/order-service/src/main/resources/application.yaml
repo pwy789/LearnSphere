@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: OrderService
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          multiplier: 1
+          max-attempts: 3
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  config:
+    import:
+      - nacos:database-share.yaml
+      - nacos:redis-share.yaml
+      - nacos:rabbitmq-share.yaml
+      - nacos:seata-share.yaml
+      - nacos:natapp-share.yaml
+      - nacos:api-release-list.yaml
+      - nacos:xxl-job-share.yaml
+server:
+  port: 10006
+db:
+  name: ls_order
+alipay:
+  appid: 9021000150649710
+  app_public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAihufQs4QlzX/IitmgyBh5ClJlYH557ES2Ysfjj0/ntcUJI4x8/MXMS9tNyLOh7s3STu1OOsswE31mis6mBHmeb4YwaeEK6Hnk72Yl2Q9o4XZDEPVhM/D9KfhX/1yOeJ3dvpdQpDHT869k4klW45BitVEk39yBctFkjH2/RaAfxIWaSXoSunQVtWIrhsSwsftZEUZZ0PPp3QURLA7Q+wuwvBgp1czGfnSODmps6QrfJTmE3NUg0MqAmEHoyLH5JmQh8sY+zM1gvk+W19tQxywdNU5eIyFYd5h+LrJLSIur7v2eg/cDOvyN8pVipdjQjSLdrVrDPA5bNXGKvfBPqpwlwIDAQAB
+  app_private_key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCKG59CzhCXNf8iK2aDIGHkKUmVgfnnsRLZix+OPT+e1xQkjjHz8xcxL203Is6HuzdJO7U46yzATfWaKzqYEeZ5vhjBp4QroeeTvZiXZD2jhdkMQ9WEz8P0p+Ff/XI54nd2+l1CkMdPzr2TiSVbjkGK1USTf3IFy0WSMfb9FoB/EhZpJehK6dBW1YiuGxLCx+1kRRlnQ8+ndBREsDtD7C7C8GCnVzMZ+dI4OamzpCt8lOYTc1SDQyoCYQejIsfkmZCHyxj7MzWC+T5bX21DHLB01Tl4jIVh3mH4usktIi6vu/Z6D9wM6/I3ylWKl2NCNIt2tWsM8Dls1cYq98E+qnCXAgMBAAECggEBAIgUG2I5pAM5wv+p/8Hn4ExtmgFkJhZyVP5gpGEEXHFnvoMeUH3r4cgm0NfoxdLbVugjmrZQkrGQnxSez4cS7CK8eawmIIbValYaFAXnUQyUT35UQEgyZwPjfp+UHD6Is+lZWxbBjIFIVWbPVS3XByGCbaVfh7vJw+z+qjxJNab9eOo0zqktMIV275xyAOYb9x2y4RPge4w8JPVEX4kUlHMMEP7a/Ux7N2ts29M1J4XD54yVt9ah2+ARjKqlNe6dFOxzD1q7xsRrBX4aJRoz48OuiwFZSHfvBFu47nntkw+65LM9M28dTWucYHrhLg6jL4DeA7m5jY832zz2B6HxROECgYEA0JQpMnNXq/ytSReI/rtzVeBAKZLHDqUasgj0drp1Zlo5CSBPzeyH7BtqGX3IqS4WFfG9MF8Dh7fY5WHlNG7zWzeMnskn4S/piyD/YEJA/kI7Gy12Oel+us7OmD5zguxjWwZRoJNq1otikDX9PX9u1weWi1J3iRRbEf4wKjUhE/kCgYEAqYHepgIWDlze/TfIRFCrUjPj1KWU7nBZC8Vpz8ItypdJ1ftMVA+nb2QI7opDtyo1BYXbMvmj0kTliH9AurtnUXJu+J9W6Nb1jxVtkpyV5fF7GQlxU7w3Gn6TAZfuoR4Jc5G9DFocZrNuYA7IHZAmOwTP3j8qC4hfQpch+hnTrQ8CgYBpSyIw8cFEdV4VE+h4j7B9naNGWW5bmkWLsrGWbjJt5QX98W3YCpvjOUOqcrEllrpXgZ18GbryfIDl6zGF8qyvU6+NSQb0yvce4R2KPmgI8u5bneuc+J6dN2FbwcsWQLc3cE0svr6kZ+Dt5BNfREF0E8SPuKXXcYs33hX6eK+mIQKBgFHw3vG/NmxRBta/3YbwvDDrtqo4NSuikdk34HO3ea1ivyW66mYEfztAz3SI0D0+IQ1/bLxSo5flCFSYt3DNYR+lQvHbDQdXyrMVd7eVDH1w48Hxp6AD71tWbrgpewjV3VnJzOqosOwQtz2mR6TK50BGjjnwrOGQVgR5zMn7LDGPAoGBAJ8v8U0Q2pgcNFYZTf4VfqBXaBwiM6sSt8Ef9BhqUMbdgQn7xDTJKVrHcOTeJJ6Q/f+SgrJc61ijUu2QblP+odOJsZQAKYOepIbelScXxwcRMP1JoyA96vioXEQdn4WDzyX92WnjoBqUjUJDqGFYSIVQI7JDDCqYNa5bKKmDGoVS
+  alipay_public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxY/qafCJ0LWLu1vjWkbdAH9f18HTJzsZ70C6VlqVPwgeAEvqtlEnCGXcBv6kHfZ3gkOMVKnDtjIZmZVNcosflWHhP66iFa2yWtDKCCtJS80x8IXR5THsFankvEu97qJ8nokBZDXl8Z1GOqDb5pVs0RDE8W+NVQ5qwVd/TL1MVmP2AfZoPwW+VgSsSKyThIxpLmjZdEAacrVbhnTjYNXUOsEVBxB3K7+o3cA8L28ggAR3tIRWWuhPlxN4DYHdk/2F/iDMO3mJqeicLegU6/D8sTqb/f8MwTQMcB1WLN8G2qn4hG7lXfsrD2AYCbUtqo3yW1qAF5b/WZAttiCSGCGDOQIDAQAB
+  protocol: https
+  gateway_url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  format: JSON
+  charset: UTF-8
+  sign_type: RSA2
+  notify_url: ${natapp.URL}/order/pay/notify  #支付宝异步通知路径，付款完毕后会异步调用本项目的方法，必须为公网地址
+  return_url: http://localhost:8080/order/pay/return/toSuccess #支付宝同步通知路径，也就是当付款完毕后跳转本项目的页面，可以不是公网地址
+#xxl 执行器名称和端口
+executor:
+    appname: learnSphere-order-executor
+    port: 30006
+
+

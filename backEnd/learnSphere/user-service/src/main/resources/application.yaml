@@ -1,0 +1,50 @@
+spring:
+  web:
+    resources:
+      static-locations: classpath:/static/
+  mvc:
+    static-path-pattern: /static/**
+  thymeleaf:
+    cache: false
+    mode: HTML
+    prefix: classpath:/templates/
+    suffix: .html
+    encoding: UTF-8
+  application:
+    name: UserService
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 1716536037@qq.com
+    password: ffzddsxttwxpbade
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.ssl.trust: smtp.qq.com
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  config:
+    import:
+      - nacos:database-share.yaml
+      - nacos:redis-share.yaml
+      - nacos:natapp-share.yaml
+      - nacos:api-release-list.yaml
+server:
+  port: 10002
+
+db:
+  name: ls_user
+
+wx:
+  login:
+    appId: wx3422eeab27a206b0
+    secret: c2ab7278401be5be54ac0b621ad37f41
+    domain: ${natapp.URL}
+    redirectUri: /user/wxLogin/wxCallback
+
+

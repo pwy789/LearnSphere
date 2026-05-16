@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>您的账号还没有绑定微信</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .brand-title {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            color: #3b82f6;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .unbind-icon {
+            width: 80px;
+            height: 80px;
+            margin: 50px auto 30px;
+            background-color: #f0f9ff;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .unbind-icon::before {
+            content: "i";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3b82f6;
+            font-size: 32px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        h1 {
+            color: #1a1a1a;
+            font-size: 25px;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            color: #666;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            padding: 0 15px;
+        }
+
+        .note {
+            background-color: #fafafa;
+            border-left: 4px solid #e2e8f0;
+            padding: 16px 20px;
+            text-align: left;
+            margin-bottom: 0;
+            border-radius: 4px;
+        }
+
+        .note p {
+            color: #4b5563;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .note p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="brand-title">学成寰宇</div>
+
+    <div class="unbind-icon"></div>
+
+    <h1>您的账号还没有绑定微信</h1>
+
+    <p class="message">
+        为了使用微信快捷登录功能，请先在账号设置中完成微信绑定操作。
+    </p>
+
+    <div class="note">
+        <p>• 绑定微信后，可通过微信扫码快速登录，无需重复输入账号密码</p>
+        <p>• 一个微信账号只能绑定一个学成寰宇账号</p>
+        <p>• 绑定过程中请确保网络稳定，避免操作中断</p>
+    </div>
+</div>
+</body>
+</html>

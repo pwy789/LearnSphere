@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.AIChatMemoryRepository">
+    <select id="findSessionIds" resultType="string">
+        select DISTINCT session_id from  ai_chat_memory
+    </select>
+
+    <delete id="delBySessionId" parameterType="string">
+        delete from ai_chat_memory where session_id=#{sessionId}
+    </delete>
+
+    <select id="findBySessionId" parameterType="string" resultType="com.pwy.entity.pojo.AIChatMemory">
+        select * from ai_chat_memory where session_id=#{sessionId} order by timestamp
+    </select>
+
+    <insert id="saveAll">
+        insert into ai_chat_memory(session_id,type,message_id,content,think_content,upload_files,timestamp) values
+        <foreach collection="memoryList" separator="," item="message">
+            (#{sessionId},#{message.type},#{message.messageId},#{message.content},#{message.thinkContent},#{message.uploadFiles,typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler},#{message.timestamp})
+        </foreach>
+    </insert>
+</mapper>

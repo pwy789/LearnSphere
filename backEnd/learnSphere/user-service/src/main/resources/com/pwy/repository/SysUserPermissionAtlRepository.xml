@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pwy.repository.SysUserPermissionAtlRepository">
+ <!--根据用户id和角色标识查询出权限id  -->
+ <select id="getAdditionalPermission" resultType="integer">
+     select supa.permission_id from sys_user_permission_atl supa where supa.user_id=#{userId} and supa.role_id=(select id from sys_role where sys_role.role=#{role})
+ </select>
+</mapper>

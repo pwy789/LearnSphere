@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: LearnService
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          multiplier: 1
+          max-attempts: 3
+  config:
+    import:
+      - nacos:database-share.yaml
+      - nacos:redis-share.yaml
+      - nacos:seata-share.yaml
+      - nacos:api-release-list.yaml
+      - nacos:xxl-job-share.yaml
+      - nacos:rabbitmq-share.yaml
+server:
+  port: 10005
+db:
+  name: ls_learn
+executor:
+  appname: learnSphere-learn-executor
+  port: 30005
+  id: 4

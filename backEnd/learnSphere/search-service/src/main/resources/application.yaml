@@ -1,0 +1,29 @@
+server:
+  port: 10004
+spring:
+  application:
+    name: SearchService
+  elasticsearch:
+    uris: http://localhost:9200
+    username: elastic
+    password: 123321
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          multiplier: 1
+          max-attempts: 3
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.204.133
+      config:
+        server-addr: 192.168.204.133
+  config:
+    import:
+      - nacos:rabbitmq-share.yaml
+      - nacos:redis-share.yaml
+es:
+  course-index: ls-course
