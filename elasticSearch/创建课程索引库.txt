@@ -1,0 +1,85 @@
+#创建课程索引库,自定义分词器以及设置自动补全 ---（需要安装IK分词器和拼音分词器）
+PUT /ls-course
+{
+  "settings": {
+     "analysis": {
+       "analyzer": {
+         "my_analyzer":{
+           "tokenizer":"ik_max_word",
+           "filter":"py"
+         }
+       },
+       "filter": {
+         "py":{
+            "type":"pinyin",
+            "keep_full_pinyin":false,
+            "keep_joined_full_pinyin":true,
+            "keep_original":true,
+            "limit_first_letter_length":16,
+            "remove_duplicated_term":true,
+            "none_chinese_pinyin_tokenize":false
+         }
+       }
+     }
+  },
+  "mappings": {
+    "properties": {
+      "id":{
+        "type": "keyword"
+      },
+      "name":{
+        "type": "text",
+        "analyzer": "my_analyzer",
+        "search_analyzer": "ik_smart"
+      },
+      "coverUrl":{
+        "type": "keyword",
+        "index": false
+      },
+      "joinNumber":{
+        "type": "integer"
+      },
+      "remarkCount":{
+        "type": "integer",
+        "index": false
+      },
+      "mainCategoryId":{
+        "type": "keyword"
+      },
+      "subCategoryId":{
+        "type": "keyword"
+      },
+      "overview":{
+        "type": "text"
+        , "analyzer": "ik_smart"
+      },
+      "teacherId":{
+        "type": "keyword",
+        "index": false
+      },
+      "teacherName":{
+        "type": "keyword"
+      },
+      "avatar":{
+        "type": "keyword",
+        "index": false
+      },
+      "school":{
+        "type": "text",
+        "analyzer": "ik_smart"
+      },
+      "price":{
+        "type": "double"
+      },
+      "createTime":{
+        "type": "date",
+        "format": "yyyy-MM-dd'T'HH:mm[:ss]"
+      },
+      "startTime":{
+        "type": "date",
+        "format": "yyyy-MM-dd'T'HH:mm[:ss]"
+      }
+     
+    }
+  }
+}
